@@ -1,0 +1,280 @@
+<style>
+
+html, body{
+height:100%;
+margin:0;
+padding:0;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(120deg,#f8e8ff 0%,#e0f7fa 100%);
+display:flex;
+justify-content:center;
+align-items:flex-start;
+padding-top:40px;
+}
+
+
+/* MAIN CARD */
+
+.form-card{
+background:white;
+border-radius:18px;
+box-shadow:0 4px 32px rgba(44,62,80,0.08);
+padding:35px;
+max-width:900px;
+width:95%;
+}
+
+
+/* SECTION BOX */
+
+.dashboard-section{
+background:#f4f7fb;
+border-radius:16px;
+padding:22px;
+margin-bottom:28px;
+}
+
+
+/* TITLES */
+
+.title{
+font-weight:700;
+margin-bottom:8px;
+}
+
+.section-title{
+font-weight:700;
+font-size:14px;
+margin-bottom:14px;
+color:#333;
+}
+
+
+/* INPUTS */
+
+.form-control{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ddd;
+margin-bottom:14px;
+}
+
+
+/* GRID */
+
+.row{
+display:flex;
+gap:15px;
+}
+
+.col{
+flex:1;
+}
+
+
+/* RADIO BUTTON GROUP */
+
+.btn-group{
+display:flex;
+width:100%;
+border-radius:10px;
+overflow:hidden;
+}
+
+.btn-group input{
+display:none;
+}
+
+.btn-group label{
+flex:1;
+text-align:center;
+padding:10px;
+border:1px solid #ccc;
+cursor:pointer;
+background:white;
+}
+
+.btn-group input:checked + label{
+background:#6c757d;
+color:white;
+}
+
+
+/* BUTTON */
+
+.text-center{
+text-align:center;
+margin-top:20px;
+}
+
+.btn{
+background:#0d6efd;
+border:none;
+color:white;
+padding:12px 28px;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#0b5ed7;
+}
+
+</style>
+
+
+<body>
+
+<div class="form-card">
+
+<h1 class="title">
+Patient <span style="color:#2dd4bf">Risk Assessment</span>
+</h1>
+
+<p>
+Enter the health data below to check diabetes risk. The assistant provides personalized tips after prediction.
+</p>
+
+
+<form action="/predict" method="post">
+
+
+<!-- DEMOGRAPHICS -->
+
+<div class="dashboard-section">
+
+<div class="section-title">DEMOGRAPHICS</div>
+
+<input name="fullname" type="text" placeholder="Patient Full Name" class="form-control">
+
+<div class="row">
+
+<div class="col">
+<input name="Age" type="number" placeholder="Age (years)" class="form-control">
+</div>
+
+<div class="col">
+<select name="Gender" class="form-control">
+<option>Gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+
+</div>
+
+<input name="Pregnancies" type="number" placeholder="Pregnancies (females)" class="form-control">
+
+
+
+</div>
+
+
+
+<!-- PHYSICAL METRICS -->
+
+<div class="dashboard-section">
+
+<div class="section-title">PHYSICAL METRICS</div>
+
+<div class="row">
+
+<div class="col">
+<input name="Height" type="number" placeholder="Height (cm)" class="form-control">
+</div>
+
+<div class="col">
+<input name="Weight" type="number" placeholder="Weight (kg)" class="form-control">
+</div>
+
+</div>
+
+<input name="BMI" type="number" placeholder="BMI (auto-calculated)" class="form-control" readonly>
+
+<div class="row">
+
+<div class="col">
+<input name="BloodPressure" type="number" placeholder="Blood Pressure (mmHg)" class="form-control">
+</div>
+
+<div class="col">
+<input name="SkinThickness" type="number" placeholder="Skin Thickness (mm)" class="form-control">
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- BLOOD MARKERS -->
+
+<div class="dashboard-section">
+
+<div class="section-title">BLOOD MARKERS</div>
+
+<div class="row">
+	<div class="col">
+		<input name="Glucose" type="number" placeholder="Glucose Level (mg/dL)" class="form-control">
+	</div>
+</div>
+
+<div class="row">
+
+<div class="col">
+<input name="Insulin" type="number" placeholder="Insulin Level (uU/mL)" class="form-control">
+</div>
+
+<div class="col">
+<input name="DiabetesPedigreeFunction" type="number" placeholder="Diabetes Pedigree Function" class="form-control">
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- LIFESTYLE FACTORS -->
+
+<div class="dashboard-section">
+
+<div class="section-title">LIFESTYLE FACTORS</div>
+
+<select name="activity" class="form-control">
+<option>Physical Activity Level</option>
+<option>Low</option>
+<option>Moderate</option>
+<option>High</option>
+</select>
+
+<select name="diet" class="form-control">
+<option>Diet Type</option>
+<option>Average</option>
+<option>Vegetarian</option>
+<option>Low Carb</option>
+</select>
+
+
+
+</div>
+
+
+
+<div class="text-center">
+<button type="submit" class="btn">
+Predict
+</button>
+</div>
+
+
+</form>
+
+</div>
+
+</body>
